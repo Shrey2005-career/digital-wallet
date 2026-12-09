@@ -3,6 +3,8 @@ import { createPool } from './db.js';
 
 const pool = createPool();
 const port = Number(process.env.PORT || 3000);
-createApp(pool).listen(port, '127.0.0.1', () => {
-  console.log(`Wallet running at http://127.0.0.1:${port}`);
+const host = process.env.RENDER === 'true' ? '0.0.0.0' : '127.0.0.1';
+pool.on('error', error => console.error('Idle database connection failed', error.message));
+createApp(pool).listen(port, host, () => {
+  console.log(`Wallet running at http://${host}:${port}`);
 });

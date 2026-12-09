@@ -27,7 +27,17 @@ Open [the wallet](http://127.0.0.1:3000). Add ₹500 to Asha, send ₹125.50 to 
 
 The default database is `postgres://wallet:wallet@127.0.0.1:55432/wallet`. Compose persists it in a named volume. Set `DATABASE_URL` and `PORT` in the shell to override defaults. The migration runner applies new SQL files in filename order and records them in the same transaction. Tests create and drop a separate schema per case, requiring CREATE privilege on the database.
 
-**Demo scope** — account selection simulates identity and deposits simulate bank credits. A shop can receive a transfer like any other wallet. Anyone with API access can operate every account. Keep this demo local.
+**Demo scope** — account selection simulates identity and deposits simulate bank credits. A shop can receive a transfer like any other wallet. Anyone with API access can operate every account. Use only fictional data in a dedicated demo database.
+
+## Deploy to Render with Neon
+
+1. Push the workflow to GitHub and check that **Wallet CI** passes under Actions. It tests pushes to main and pull requests targeting main against disposable PostgreSQL. No Neon credentials belong in GitHub.
+2. Create a dedicated Neon project. In **Connect**, select the database and owner role, turn pooling off and copy the direct connection string including its SSL parameters. Choose a region close to the Render service.
+3. In Render, create a **Web Service** through the linked GitHub account. Select this repository, branch `main`, runtime **Node**, and leave the root directory blank.
+4. Set build command `npm ci --omit=dev` and start command `npm run migrate && npm start`. Add `NODE_VERSION=24.19.0` and set `DATABASE_URL` to the Neon URL in Render's environment settings. Render supplies PORT and RENDER automatically.
+5. Set **Auto-Deploy → After CI Checks Pass** in the service settings. Create the service and check its logs. Open `/api/wallets` on the service URL to verify database access, then open the root page.
+
+For future pushes to main, GitHub runs the checks and Render handles deployment. Pull requests only run tests. Startup applies pending migrations before serving requests. Keep schema changes compatible with the previous release because a code rollback does not undo migrations. Existing demo balances and history persist across releases.
 
 ## HTTP API
 
