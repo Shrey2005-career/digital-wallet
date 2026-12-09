@@ -1,0 +1,61 @@
+* { box-sizing: border-box }
+:root { font: 16px/1.45 "Segoe UI", sans-serif; color: #18192f; background: #f5f6fa; --accent: #5141cc; --line: #e4e5ef }
+body, h1, h2, ul, p, fieldset { margin: 0; padding: 0; border: 0 }
+header, main { width: min(1050px, 92%); margin: auto }
+header, .brand, .account, .heading, li, .amount, .presets { display: flex; align-items: center; gap: 12px }
+header, .heading { justify-content: space-between }
+header { padding: 28px 0 }
+.brand { font-size: 26px; letter-spacing: -1px; font-weight: 750; gap: 8px }
+svg { color: var(--accent) }
+main { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; padding: 12px 0 60px }
+section { min-width: 0; border-radius: 22px; padding: clamp(22px, 3vw, 32px) }
+.panel { background: white; border: 1px solid var(--line); box-shadow: 0 4px 12px #29254d04 }
+.balance { position: relative; isolation: isolate; overflow: hidden; color: white; background: linear-gradient(115deg,#302580,#5746d6 70%,#7c67ff) }
+.balance::after { content: ""; position: absolute; inset: -120px -240px auto auto; width: 470px; height: 470px; border-radius: 50%; background: repeating-radial-gradient(circle,transparent 0 10px,#ffffff38 11px 12px); z-index: -1 }
+h1, #owner { font-size: 15px; font-weight: 500; color: #efedff }
+strong { display: block; font-size: clamp(30px,4vw,48px); letter-spacing: -.04em; margin: 8px 0 32px; overflow-wrap: anywhere }
+h2 { font-size: 21px; letter-spacing: -.5px }
+.payment { grid-column: 2; grid-row: 1 / 3 }
+label, button, select { font-size: 14px; font-weight: 600 }
+button, input, select { font-family: inherit; color: inherit }
+button, select, .amount { background: white; border: 1px solid #dadbe7; border-radius: 10px; padding: 10px 14px }
+select, button, .modes label { cursor: pointer }
+button:hover { background: #f4f2ff }
+button:disabled { opacity: .55; cursor: wait }
+.modes { display: flex; background: #f1f2f8; padding: 5px; border-radius: 12px; margin: 22px 0 }
+.modes label, .presets button { flex: 1; text-align: center }
+.modes input { position: absolute; opacity: 0 }
+.modes span { display: block; padding: 10px 0; border-radius: 8px }
+.modes input:checked + span { background: white; color: var(--accent); box-shadow: 0 1px 5px #23205017 }
+.modes input:focus-visible + span, .amount:focus-within { outline: 2px solid var(--accent) }
+fieldset { min-width: 0 }
+#to, .primary { display: block; width: 100%; margin: 8px 0 18px }
+.amount { margin: 8px 0 12px; font-size: 24px }
+#amount { width: 100%; min-width: 0; border: none; outline: none; font: inherit }
+.presets { gap: 8px }
+.presets button { padding: 8px; color: var(--accent) }
+.primary { background: var(--accent); border: none; color: white; padding: 15px; font-size: 16px; margin: 24px 0 12px }
+.primary:hover { background: #4030ab }
+small, .account, #notice { color: #65677b }
+small { display: block; font-size: 13px }
+#hint, #message, #notice { text-align: center }
+p:not(:empty) { margin-top: 20px; font-size: 14px }
+#message, .credit { color: #067353 }
+#message.error { color: #af2838 }
+#refresh { border: none; color: var(--accent); padding: 7px }
+li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600 }
+li:last-child { border: none; padding-bottom: 0 }
+li small { font-weight: 400; margin-top: 2px }
+li b { margin-left: auto; overflow-wrap: anywhere; min-width: 0 }
+li i { display: grid; place-items: center; width: 38px; height: 38px; flex: none; font: 22px sans-serif; background: #f1efff; border-radius: 50% }
+i.credit { background: #e5f7f0 }
+#more { margin-top: 18px; width: 100% }
+[hidden] { display: none !important }
+@media (max-width: 780px) {
+  main { grid-template-columns: 100%; gap: 16px; max-width: 550px }
+  header { padding: 18px 0; max-width: 550px }
+  .payment { grid-column: auto; grid-row: auto }
+  .account span { display: none }
+  #account { max-width: 44vw }
+  li { gap: 8px; font-size: 14px }
+}

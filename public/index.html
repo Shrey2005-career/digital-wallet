@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ripple · Digital Wallet</title>
+  <link rel="stylesheet" href="/wallet.css">
+  <script src="/wallet.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+        <circle cx="17" cy="17" r="15"/><circle cx="17" cy="17" r="8"/><circle cx="17" cy="17" r="1"/>
+      </svg>Ripple
+    </div>
+    <label class="account"><span>Demo wallet</span><select id="account" aria-label="Demo wallet" disabled></select></label>
+  </header>
+  <main>
+    <section class="balance">
+      <h1>Available balance</h1>
+      <strong id="balance">—</strong>
+      <div id="owner">Loading wallet…</div>
+    </section>
+    <section class="panel payment">
+      <h2>New transaction</h2>
+      <form>
+        <fieldset disabled>
+          <div class="modes">
+            <label><input type="radio" name="mode" value="deposits" checked><span>Add money</span></label>
+            <label><input type="radio" name="mode" value="transfers"><span>Send money</span></label>
+          </div>
+          <label id="recipient" hidden>Send to<select id="to"></select></label>
+          <label>Amount in rupees
+            <span class="amount">₹<input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="20" required></span>
+          </label>
+          <div class="presets">
+            <button type="button">₹100</button><button type="button">₹500</button><button type="button">₹1,000</button>
+          </div>
+          <button class="primary" id="submit">Add money</button>
+          <small id="hint">Simulated bank deposit. No real money moves.</small>
+        </fieldset>
+      </form>
+      <p role="status" id="message"></p>
+      <button id="retry" class="primary" hidden>Retry same request</button>
+    </section>
+    <section class="panel history">
+      <div class="heading"><h2>Activity</h2><button id="refresh">↻ Refresh</button></div>
+      <p id="notice" role="status"></p>
+      <ul></ul>
+      <button id="more" hidden>Show more</button>
+    </section>
+  </main>
+</body>
+</html>
